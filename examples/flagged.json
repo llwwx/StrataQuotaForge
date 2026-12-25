@@ -1,0 +1,15 @@
+{
+  "budget": 1,
+  "strata": [
+    {
+      "id": "a",
+      "available": 3,
+      "min": 1
+    },
+    {
+      "id": "b",
+      "available": 3,
+      "min": 1
+    }
+  ]
+}

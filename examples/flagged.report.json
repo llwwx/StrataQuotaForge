@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "budget": 1,
+    "minimum_feasible": 2,
+    "maximum_feasible": 6
+  },
+  "details": {
+    "reason": "budget outside feasible bounds"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "budget": 5,
+    "allocated": 5,
+    "strata": 2
+  },
+  "details": {
+    "quotas": {
+      "common": 4,
+      "rare": 1
+    },
+    "available": {
+      "common": 9,
+      "rare": 1
+    }
+  }
+}
