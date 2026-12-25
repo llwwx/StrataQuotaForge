@@ -22,6 +22,8 @@
 
 ## 快速开始
 
+[观看中文演示](assets/walkthrough.zh-CN.mp4) · 13.5 秒，无声，中文字幕。
+
 下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。

@@ -22,6 +22,8 @@
 
 ## Quick start
 
+[Watch the walkthrough](assets/walkthrough.mp4) · 13.5 seconds, silent with English captions.
+
 Open [demo/index.html](demo/index.html) locally in your browser. Select either fixture or edit the input.
 
 Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
