@@ -1,32 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>StrataQuotaForge · 配额下界之和超过预算。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">配额下界之和超过预算。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">budget</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">5</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">minimum_feasible</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">—</text>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">maximum_feasible</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">—</text>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">budget</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="79.2" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">minimum_feasible</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">maximum_feasible</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">6</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">权重相同，容量不同</title>
+<desc id="desc">平均目标为每层 4 个，稀有层只有 3 个可用。剩余的名额给普通层，最终分配为 3 和 5。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<text x="46.0" y="54.0" fill="#1f3d34" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >稀有层先达到容量上限</text>
+<text x="1158.0" y="51.0" fill="#53685d" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >weights.json</text>
+<text x="46.0" y="91.0" fill="#53685d" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="490" text-anchor="start" letter-spacing="0" xml:space="preserve" >每格代表一个名额。权重相等时，8 个名额的理想分配是每层各 4 个。</text>
+<text x="45.0" y="175.0" fill="#1f3d34" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >理想目标</text>
+<rect x="262.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="296.00" cy="163.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="342.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="376.00" cy="163.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="422.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="456.00" cy="163.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="502.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="536.00" cy="163.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="582.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="606.00" y="153.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="662.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="686.00" y="153.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="742.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="766.00" y="153.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="822.00" y="130.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="846.00" y="153.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<text x="940.0" y="156.0" fill="#9b4027" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >rare     4</text>
+<text x="940.0" y="189.0" fill="#186750" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >common   4</text>
+<text x="45.0" y="289.0" fill="#1f3d34" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >实际配额</text>
+<rect x="262.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="296.00" cy="277.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="342.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="376.00" cy="277.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="422.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#9b4027" stroke="none" stroke-width="1" />
+<circle cx="456.00" cy="277.00" r="11.00" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="502.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="526.00" y="267.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="582.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="606.00" y="267.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="662.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="686.00" y="267.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="742.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="766.00" y="267.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="822.00" y="244.00" width="68.00" height="67.00" rx="9" fill="#186750" stroke="none" stroke-width="1" />
+<rect x="846.00" y="267.00" width="20.00" height="20.00" rx="3" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<text x="940.0" y="270.0" fill="#9b4027" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >rare     3</text>
+<text x="940.0" y="303.0" fill="#186750" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >common   5</text>
+<path d="M536.00 202.00 L536.00 237.00" fill="none" stroke="#9b4027" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M536 237 l-4.32 -8.0 l8.64 -0.0 Z" fill="#9b4027" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#1f3d34" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#f7f2e0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >稀有层容量   3     普通层容量   50</text>
+<text x="1154.0" y="413.0" fill="#f7f2e0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >allocated   8 / 8</text>
 </svg>

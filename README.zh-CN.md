@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="StrataQuotaForge · 分层配额的整数分配、上下界和不可行性证明" width="100%">
-
-**即使各类库存差异很大，也能按指定目标比例分配样本。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="StrataQuotaForge · 权重相同，容量不同" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/StrataQuotaForge/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**按分层权重与容量限制分配固定样本预算，抽样前识别不可行的配额方案。**
+
+[交互演示](#交互演示) · [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 两层库存分别为 3 和 50，要抽取 8 个样本。等权目标是每层 4 个，较小的一层只能取 3 个，剩余 5 个分给另一层。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python strataquotaforge.py examples/weights.json --json
 ```
 
 [输入](examples/weights.json) → [完整报告](examples/weights.report.json)，`PASS`，退出码 `0`。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 输入
 
@@ -34,13 +37,27 @@ python strataquotaforge.py examples/weights.json --json
 {"budget":8,"allocated":8,"strata":2,"at_upper_bound":1}
 ```
 
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="平均目标为每层 4 个，稀有层只有 3 个可用。剩余的名额给普通层，最终分配为 3 和 5。" width="100%">
+
+> 解释最终比例前，先核对上限。在示例中把预算从 8 改成 6，两层就能各分到 3 个。
+
 ## 目标权重与硬性上下界
 
 `target_weights` 为每个分层 ID 指定一个 1 到 10⁹ 的整数。省略时按库存比例分配。从各层下限出发，每次把一个名额给仍有容量且 `预算 × 权重 − 已分配数 × 权重总和` 最大的层。差额相同时按分层 ID 升序选择。所有权重同倍放大不改变结果。
 
 `details.quotas` 为 `{"common":5,"rare":3}`，`at_upper_bound` 统计已达上限的层数。权重不会突破实际库存或声明的上下界。预算超出可行范围时仍需复核。工具只给出数量，不挑选具体样本。
 
-在本地打开[交互示例](demo/index.html)，选择 **Weights** 即可修改输入并重算。
+## 交互演示
+
+在本地打开 [demo/index.html](demo/index.html)，点击右上角的 **简体中文**。页面默认载入 **指定权重** 样例。
+
+将样本预算改为 6，稀有层与普通层就会各得到 3 个名额。
+
+<img src="assets/browser.png" alt="给定抽样总量，核对各层配额和容量限制。" width="100%">
+
+[观看中文演示](assets/walkthrough.zh-CN.mp4) · 13.5 秒，无声，中文字幕。
 
 ## 为什么用 StrataQuotaForge
 
@@ -48,13 +65,13 @@ python strataquotaforge.py examples/weights.json --json
 - 稀有组容量不足。
 - 直接舍入使总数偏离预算。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · budget" width="100%">
+## 工作原理
+
+budget 为 0 到 100000 的整数。strata 提供唯一 id、available 和可选 min、max。先检查可行范围，再分配整数配额。
 
 ## 快速开始
 
-[观看中文演示](assets/walkthrough.zh-CN.mp4) · 13.5 秒，无声，中文字幕。
-
-下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+也可以打开 [demo/index.html](demo/index.html)，切换到中文后任选三组样例之一，或编辑 JSON 并点击 **重新分析**。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
@@ -70,11 +87,7 @@ strataquotaforge examples/clean.json --json
 strataquotaforge examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="StrataQuotaForge 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-budget 为 0 到 100000 的整数。strata 提供唯一 id、available 和可选 min、max。先检查可行范围，再分配整数配额。
+<img src="assets/demo.zh-CN.svg" alt="StrataQuotaForge 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -156,6 +169,8 @@ strataquotaforge [-h] [--version] [--json] input
 只计算数量，不选择样本或保证组间独立。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

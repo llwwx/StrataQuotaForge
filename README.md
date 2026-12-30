@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="StrataQuotaForge · Allocate an exact sample budget while respecting per-class bounds." width="100%">
-
-**Allocate a balanced sample even when class inventories are very different.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="StrataQuotaForge · Equal weights, unequal capacity" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/StrataQuotaForge/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Allocate a fixed sample budget across strata with weights and capacity bounds, and diagnose infeasible plans before drawing items.**
+
+[Interactive demo](#interactive-demo) · [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 Request eight samples from strata containing 3 and 50 items. Equal weights call for four each. The smaller stratum tops out at 3, so the remaining 5 go to the larger one.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python strataquotaforge.py examples/weights.json --json
 ```
 
 [Input](examples/weights.json) → [Full report](examples/weights.report.json) · `PASS` · exit `0`.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Input
 
@@ -34,13 +37,27 @@ Reported `summary`
 {"budget":8,"allocated":8,"strata":2,"at_upper_bound":1}
 ```
 
+</details>
+
+<img src="assets/concept.svg" alt="The rare stratum can supply only 3 of a balanced target of 4. The common stratum receives the spare slot, making a 3–5 split." width="100%">
+
+> Check the upper bound before interpreting the final ratio. Try changing the budget from 8 to 6 to make both quotas equal.
+
 ## Weights and hard bounds
 
 Provide `target_weights` with one integer from 1 to 10⁹ per stratum ID. Omit it to allocate in proportion to inventory. Begin at each minimum, then assign the next slot to the eligible stratum with the largest `budget × weight − assigned × sum(weights)`. Equal deficits use the stratum ID in ascending order. A common multiplier leaves the result unchanged.
 
 `details.quotas` gives `{"common":5,"rare":3}`. `at_upper_bound` counts strata at their maximum. Weights cannot override available stock or declared bounds. A budget outside the feasible interval still returns review. The tool allocates counts only.
 
-Open the [interactive demo](demo/index.html) locally and select **Weights** to edit and rerun this case.
+## Interactive demo
+
+Open [demo/index.html](demo/index.html) locally. The **Weights** example loads first.
+
+Set the sample budget to 6. The rare and common strata now receive three places each.
+
+<img src="assets/browser.png" alt="Distribute a fixed sample budget across bounded strata." width="100%">
+
+[Watch the walkthrough](assets/walkthrough.mp4) · 13.5 seconds, silent with English captions.
 
 ## Why StrataQuotaForge?
 
@@ -48,13 +65,13 @@ Open the [interactive demo](demo/index.html) locally and select **Weights** to e
 - A rare stratum runs out.
 - Naive rounding misses the target total.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · budget" width="100%">
+## How it works
+
+Allocate requested counts proportionally via deterministic largest-deficit selection under per-stratum minimum/maximum bounds. Return a concrete infeasibility witness rather than silently dropping a class.
 
 ## Quick start
 
-[Watch the walkthrough](assets/walkthrough.mp4) · 13.5 seconds, silent with English captions.
-
-Open [demo/index.html](demo/index.html) locally in your browser. Select either fixture or edit the input.
+You can also open [demo/index.html](demo/index.html), choose any of the three examples or edit the JSON, then select **Analyze**.
 
 Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
@@ -70,11 +87,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 strataquotaforge examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="StrataQuotaForge terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Allocate requested counts proportionally via deterministic largest-deficit selection under per-stratum minimum/maximum bounds. Return a concrete infeasibility witness rather than silently dropping a class.
+<img src="assets/demo.svg" alt="StrataQuotaForge terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -156,6 +169,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Generates quotas only; it does not choose specific data rows, nor guarantee geographic or group independence.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

@@ -1,28 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>StrataQuotaForge · Allocate an exact sample budget while respecting per-class bounds.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ff9cae" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ff9cae" text-anchor="start">STRATIFIED  SAMPLING</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">StrataQuotaForge</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Allocate an exact sample budget while</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">respecting per-class bounds.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ff9cae"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">budget</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">5</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">StrataQuotaForge</title>
+<desc id="desc">Equal weights, unequal capacity</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#f7f2e0" stroke="none" stroke-width="1" />
+<rect x="0.00" y="0.00" width="461.00" height="350.00" rx="0" fill="#1f3d34" stroke="none" stroke-width="1" />
+<path d="M-22 -104 C98 -213 197 16 331 -127 Q397 -210 461 -147" fill="none" stroke="#555c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 -80 C98 -189 197 40 331 -103 Q397 -186 461 -123" fill="none" stroke="#67663f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 -56 C98 -165 197 64 331 -79 Q397 -162 461 -99" fill="none" stroke="#7a7141" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 -32 C98 -141 197 88 331 -55 Q397 -138 461 -75" fill="none" stroke="#8c7b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 -8 C98 -117 197 112 331 -31 Q397 -114 461 -51" fill="none" stroke="#9e8647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 16 C98 -93 197 136 331 -7 Q397 -90 461 -27" fill="none" stroke="#b1904a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 40 C98 -69 197 160 331 17 Q397 -66 461 -3" fill="none" stroke="#c39a4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 64 C98 -45 197 184 331 41 Q397 -42 461 21" fill="none" stroke="#d6a54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 88 C98 -21 197 208 331 65 Q397 -18 461 45" fill="none" stroke="#555c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 112 C98 3 197 232 331 89 Q397 6 461 69" fill="none" stroke="#67663f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 136 C98 27 197 256 331 113 Q397 30 461 93" fill="none" stroke="#7a7141" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 160 C98 51 197 280 331 137 Q397 54 461 117" fill="none" stroke="#8c7b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 184 C98 75 197 304 331 161 Q397 78 461 141" fill="none" stroke="#9e8647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 208 C98 99 197 328 331 185 Q397 102 461 165" fill="none" stroke="#b1904a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 232 C98 123 197 352 331 209 Q397 126 461 189" fill="none" stroke="#c39a4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 256 C98 147 197 376 331 233 Q397 150 461 213" fill="none" stroke="#d6a54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 280 C98 171 197 400 331 257 Q397 174 461 237" fill="none" stroke="#555c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 304 C98 195 197 424 331 281 Q397 198 461 261" fill="none" stroke="#67663f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 328 C98 219 197 448 331 305 Q397 222 461 285" fill="none" stroke="#7a7141" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 352 C98 243 197 472 331 329 Q397 246 461 309" fill="none" stroke="#8c7b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 376 C98 267 197 496 331 353 Q397 270 461 333" fill="none" stroke="#9e8647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 400 C98 291 197 520 331 377 Q397 294 461 357" fill="none" stroke="#b1904a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 424 C98 315 197 544 331 401 Q397 318 461 381" fill="none" stroke="#c39a4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-22 448 C98 339 197 568 331 425 Q397 342 461 405" fill="none" stroke="#d6a54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="224.00" cy="176.00" r="124.00" fill="#f7f2e0" stroke="#1f3d34" stroke-width="6" />
+<g transform="translate(224 176) rotate(0.0) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#186750" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(224 176) rotate(51.42857142857143) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#186750" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(224 176) rotate(102.85714285714286) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#186750" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(224 176) rotate(154.28571428571428) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#186750" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(224 176) rotate(205.71428571428572) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#f7b854" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(224 176) rotate(257.14285714285717) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#f7b854" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(224 176) rotate(308.57142857142856) scale(1)">
+<path d="M0 -9 Q-45 -69 0 -107 Q45 -69 0 -9Z" fill="#f7b854" stroke="#f7f2e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0.00 -20.00 L0.00 -90.00" fill="none" stroke="#1f3d34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="224.00" cy="176.00" r="27.00" fill="#1f3d34" stroke="#f7f2e0" stroke-width="4" />
+<text x="508.0" y="62.0" fill="#186750" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >SAMPLING  /  INTEGER QUOTAS</text>
+<text x="505.0" y="167.0" fill="#1f3d34" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="66.10" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >StrataQuotaForge</text>
+<text x="505.0" y="226.0" fill="#1f3d34" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >Equal weights, unequal capacity</text>
+<text x="509.0" y="303.0" fill="#9b4027" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >rare   3      /      common   5</text>
 </svg>

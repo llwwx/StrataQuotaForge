@@ -1,5 +1,192 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strata Quota Forge</title><style>
-:root{font-family:Inter,system-ui,sans-serif;background:#0f1626;color:#eaf1fb;color-scheme:dark}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:32px 24px 50px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#87a8cb}h1{font-size:clamp(30px,4vw,49px);margin:8px 0;letter-spacing:-.04em}header p{color:#afbed0;max-width:720px}section.layout{display:grid;grid-template-columns:400px 1fr;gap:18px;margin-top:28px}.panel{border:1px solid #34465f;border-radius:16px;padding:20px;background:#1a273b;box-shadow:0 8px 28px #080c173c}h2{margin:0 0 12px;font-size:18px}textarea{width:100%;min-height:345px;border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,monospace;background:#0d1728;color:#e2edf9;border:1px solid #415672;resize:vertical;white-space:pre}button{background:#6ddbc9;color:#0c2230;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:14px}button.secondary{background:#2c3d55;color:#ecf5ff}button:focus-visible,textarea:focus-visible{outline:2px solid #bfe9ff;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{display:inline-block;padding:6px 12px;border-radius:99px;background:#153e39;color:#83ead4;font-size:12px;font-weight:bold}.warn{background:#522d27;color:#ffbb9f}.cards{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}.card{background:#0f1b2d;border:1px solid #30445d;border-radius:10px;padding:12px;min-width:120px;flex:1}.card small{display:block;color:#9cb0c8;font-size:11px;text-transform:uppercase}.card b{font:24px ui-monospace,monospace;display:block;margin:6px 0 0}.chart{background:#0e192b;border-radius:12px;padding:12px}.chart svg{width:100%;height:auto;display:block}.out{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font:12px/1.5 ui-monospace,monospace;color:#bccde0}footer{margin-top:20px;color:#9bb0c8;font-size:12px}@media(max-width:850px){section.layout{grid-template-columns:1fr}.panel{padding:16px}}</style><main><header><div class="eyebrow">Open source • offline evaluation studio</div><h1>Strata Quota Forge</h1><p>Allocate integer sample quotas under class minimum and availability bounds. Your data stays on this computer.</p></header><section class="layout"><div class="panel"><h2>Input JSON</h2><label for="input" class="eyebrow">Edit locally</label><textarea id="input" spellcheck="false"></textarea><div class="actions"><button id="run">Analyze</button><button id="clean" class="secondary">Clean fixture</button><button id="flagged" class="secondary">Flagged fixture</button><button id="weights" class="secondary">Weights</button></div></div><div class="panel"><h2>Results <span id="status" class="pill" role="status">Ready</span></h2><div class="cards" id="metrics"></div><div id="chart" class="chart"></div><details><summary>Diagnostic JSON</summary><pre class="out" id="output"></pre></details></div></section><footer>Runs entirely in your browser. Synthetic fixtures mirror the Python package. No telemetry, APIs or external packages.</footer></main><script>const fixtures={"weights":{"budget":8,"strata":[{"id":"rare","available":3},{"id":"common","available":50}],"target_weights":{"rare":1,"common":1}},"clean": {"budget": 5, "strata": [{"id": "rare", "available": 1, "min": 1}, {"id": "common", "available": 9}]}, "flagged": {"budget": 1, "strata": [{"id": "a", "available": 3, "min": 1}, {"id": "b", "available": 3, "min": 1}]}};
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StrataQuotaForge · Distribute a fixed sample budget across bounded strata.</title>
+<style>
+:root{--bg:#f6f3e8; --surface:#fffdf7; --ink:#183c2e; --muted:#53695c; --line:#cbd1bf; --primary:#165e45; --on:#fffdf5; --warning:#9a3a20; --accent:#e4ad56; --code:#eeece1; --focus:#005fa5;--curve:20px;--radius:9px}
+
+*{box-sizing:border-box}
+html{font:16px/1.5 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-synthesis:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:26px 36px 38px}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(25px,3.25vw,39px);line-height:1.12;letter-spacing:-1.55px;font-weight:700}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.5px}
+h3{font-size:16px;line-height:1.35}
+small{font-size:13px;color:var(--muted)}
+.muted,footer,.sub{color:var(--muted)}
+.sub{font-size:15px;margin-top:7px}
+.row,header,.bar,.inline,.tight{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row,header,.bar{justify-content:space-between}
+.tight{gap:8px}
+.brand{display:flex;gap:17px;align-items:center}
+.brand svg{width:49px;height:49px;flex:none;color:var(--primary)}
+header{margin-bottom:24px}
+.bar{margin-bottom:16px}
+.brand>div,.row>*,.workspace>*,.columns>*,.metrics>*,.brand{min-width:0}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,.pill{border:1px solid var(--line);background:var(--surface);padding:8px 15px;border-radius:var(--radius);font-size:14px;line-height:1.4;min-height:38px}
+button,select,summary,input[type=range]{cursor:pointer}
+button{font-weight:600;letter-spacing:-.15px;transition:background-color .15s,border-color .15s}
+button:hover,select:hover{border-color:var(--primary)}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],.primary{color:var(--on);background:var(--primary);border-color:var(--primary)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+select{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+select option{background:var(--surface);color:var(--ink)}
+input[type=range]{width:100%;margin:5px 0;accent-color:var(--primary)}
+input[type=number]{min-width:0;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:var(--radius);max-width:100%}
+.pill,.label{font:600 12px/1.35 Consolas,"Liberation Mono","Microsoft YaHei",monospace;letter-spacing:.8px}
+.label{text-transform:uppercase;color:var(--muted)}
+.pill{color:var(--primary);display:inline-flex;gap:9px;align-items:center;justify-content:center}
+.pill:before{content:"";display:block;width:8px;height:8px;background:currentColor;border-radius:50%}
+.pill.warn,.warning{color:var(--warning)}
+.pill.draft{color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:var(--curve);background:var(--surface);padding:23px}
+.workspace{display:grid;gap:16px;grid-template-columns:minmax(0,1.78fr) minmax(298px,1fr);margin-top:14px}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:14px;margin:0 0 16px}
+.metric{font-size:14px;padding:6px 0 6px 16px;border-left:2px solid var(--line);overflow-wrap:anywhere}
+.metric b,.metric small{display:block}
+.metric b{font-size:24px;line-height:1.28;letter-spacing:-.6px}
+.mono,code,pre,textarea{font-family:Consolas,"Liberation Mono","Microsoft YaHei",monospace}
+.chart{overflow-wrap:anywhere}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font:12px Consolas,"Liberation Mono","Microsoft YaHei",monospace;fill:var(--muted)}
+.chart p,.hint{font-size:14px}
+.chart h2,.section-title{margin-bottom:15px}
+.rule{height:1px;background:var(--line);margin:17px 0}
+.big{font-size:clamp(30px,4vw,47px);font-weight:680;line-height:1.1;letter-spacing:-1.4px}
+.accent{color:var(--primary)}
+.lilac{color:var(--accent)}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:3px}
+.track{height:9px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.track i{height:100%;display:block;background:var(--primary)}
+#insight{font-size:15px;line-height:1.5;border-left:3px solid var(--primary);padding:4px 14px;margin:18px 0 0;overflow-wrap:anywhere}
+#insight.warn{border-color:var(--warning)}
+#insight:empty,.chart:empty,.metrics:empty,.panel:empty{display:none}
+.error{line-height:1.6;color:var(--warning);white-space:pre-wrap;overflow-wrap:anywhere}
+textarea,pre{display:block;margin:12px 0 0;width:100%;height:280px;border:1px solid var(--line);border-radius:var(--radius);padding:15px;overflow:auto;font-size:14px;line-height:1.55;tab-size:2;background:var(--code);color:var(--ink)}
+textarea{resize:vertical;min-height:145px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+summary{font-size:18px;font-weight:640;padding:6px 0}
+footer{font-size:13px;padding-top:18px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ main{padding:21px 21px 29px}
+ .workspace,.columns{grid-template-columns:1fr}
+ .metrics{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+ .panel{padding:20px}
+ header{align-items:flex-start;gap:13px}
+ .brand{flex:1;align-items:flex-start;gap:12px}
+ .brand svg{width:37px;height:37px}
+ h1{font-size:29px}
+ .sub{font-size:14px}
+}
+@media(max-width:540px){
+ main{padding:17px 14px 25px}
+ h1{font-size:clamp(19px,5.7vw,27px);letter-spacing:-.65px}
+ header{position:relative;margin-bottom:18px}
+ .brand{display:block}
+ .brand svg{width:31px;height:31px;margin:0 0 9px}
+ .lang{position:absolute;top:0;right:0}
+ button,select,.pill{padding:8px 12px;font-size:13px}
+ .pill{min-height:30px;padding:5px 9px;font-size:12px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .metric{padding:2px 0 2px 11px}
+ .metric b{font-size:21px}
+ .panel{padding:16px}
+ .workspace,.columns{gap:13px}
+ h2{font-size:19px}
+ .bar{gap:11px}
+ .tight{gap:6px}
+ .row{gap:10px}
+ .columns{padding-top:17px;margin-top:16px}
+ textarea,pre{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--curve:5px;--radius:6px}
+header{border-top:6px solid var(--ink);padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+h1,h2,.big{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif}
+h1{letter-spacing:-1.4px}
+#view{display:grid;grid-template-columns:minmax(0,1fr)}
+.workspace{grid-template-columns:minmax(280px,.82fr) minmax(0,1.65fr);margin-top:0}
+#chart{grid-column:2;grid-row:1}
+#side{grid-column:1;grid-row:1;background:var(--ink);color:var(--bg);border-color:var(--ink);position:relative}
+#side .label,#side .muted{color:#c4d7c9}
+#side .dial{margin:12px 0 19px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+#side input[type=number]{width:54%;background:transparent;padding:0;border:0;border-bottom:1px solid #6d8b78;color:var(--bg);font:600 44px/1.3 Georgia,serif;text-align:center}
+#side button{background:#294d3f;color:var(--bg);border-color:#537264;font-size:24px;padding:4px 13px}
+#side button:hover{border-color:var(--accent)}
+#side .rule{background:#496856;margin:14px 0}
+#side .stats{font-size:20px;font-weight:600;color:#f9ca7a}
+#side p{font-size:14px;margin-top:10px}
+#side .warning{color:#ffb798}
+#side :focus-visible{outline-color:#f9ca7a}
+#view .metrics{grid-row:2;margin:16px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+.metric{flex:1 0 112px}
+#chart .total{color:var(--primary);font-size:23px}
+#chart .slots{display:flex;gap:5px;height:34px;border-radius:5px;overflow:hidden;margin:17px 0 11px}
+#chart .slots i{flex:1;border-radius:4px;background:var(--primary)}
+#chart .group{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+#chart .group b{font-size:21px}
+#chart .group .big{font-size:33px}
+#chart .summary{margin:10px 0;font-size:16px}
+#insight{margin-top:9px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}#chart,#side{grid-column:auto;grid-row:auto}#side{order:-1}}
+@media(max-width:540px){.lang{top:14px}#side input[type=number]{font-size:35px}#chart .slots{gap:2px}}
+
+</style>
+</head>
+<body class="strata">
+<main>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 23 Q5 17 4 4 Q19 3 24 23 M24 23 Q43 17 44 4 Q29 3 24 23 M24 25 Q5 31 4 44 Q19 45 24 25 M24 25 Q43 31 44 44 Q29 45 24 25" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="7" fill="var(--accent)" stroke="var(--bg)"/></svg>
+      <div><h1>StrataQuotaForge</h1><p class="sub" data-en="Distribute a fixed sample budget across bounded strata." data-cn="给定抽样总量，核对各层配额和容量限制。"></p></div>
+    </div>
+    <button type="button" class="lang" id="lang" data-en="简体中文" data-cn="English"></button>
+  </header>
+  <div class="bar">
+    <div class="tight" role="group" id="choices">
+      <button type="button" id="weights" data-en="Weights" data-cn="指定权重"></button>
+      <button type="button" id="clean" data-en="Clean" data-cn="通过样例"></button>
+      <button type="button" id="flagged" data-en="Flagged" data-cn="待复核样例"></button>
+    </div>
+    <span id="status" role="status" class="pill"></span>
+  </div>
+  <p class="warning hint" id="draft" data-en="Showing previous results. Analyze to update." data-cn="正在显示上次结果，重新分析可更新。" hidden></p>
+  <section id="view">
+    <div id="metrics" class="metrics"></div>
+    <div class="workspace">
+      <div class="chart panel" id="chart"></div>
+      <div class="chart panel" id="side"></div>
+    </div>
+    <p id="insight" role="status"></p>
+  </section>
+  <section class="columns">
+    <div>
+      <div class="row">
+        <h2><label for="input" data-en="Input JSON" data-cn="JSON 输入"></label></h2>
+        <button type="button" class="primary" id="run" data-en="Analyze" data-cn="重新分析"></button>
+      </div>
+      <textarea id="input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no"></textarea>
+    </div>
+    <details open>
+      <summary data-en="Diagnostic JSON" data-cn="JSON 诊断报告"></summary>
+      <pre tabindex="0" id="output"></pre>
+    </details>
+  </section>
+  <footer data-en="Local browser analysis · Try a fixture or edit the JSON. Your input stays on this page." data-cn="纯本地浏览器分析 · 可选择样例或编辑 JSON，输入只保留在当前页面。"></footer>
+</main>
+<script>
+const fixtures={"weights":{"budget":8,"strata":[{"id":"rare","available":3},{"id":"common","available":50}],"target_weights":{"rare":1,"common":1}},"clean": {"budget": 5, "strata": [{"id": "rare", "available": 1, "min": 1}, {"id": "common", "available": 9}]}, "flagged": {"budget": 1, "strata": [{"id": "a", "available": 3, "min": 1}, {"id": "b", "available": 3, "min": 1}]}};
 const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 function analyze(data){
  if(!int(data.budget,0,100000)||!Array.isArray(data.strata)||!data.strata.length||data.strata.length>100)throw Error("Need valid budget and 1–100 strata");
@@ -28,16 +215,243 @@ function analyze(data){
  }
  return result;
 }
-function plot(result){
- if(!result.ok)return '<p>Infeasible. Read the minimum and maximum bounds above.</p>';
- const rows=Object.entries(result.details.quotas),mx=Math.max(1,...Object.values(result.details.available));let body="";
- rows.forEach(([k,q],i)=>{const y=30+44*i;const available=result.details.available[k];const name=k.slice(0,18).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));body+='<text x="10" y="'+(y+16)+'" fill="#d4e0ef" font-size="13">'+name+'</text><rect x="155" y="'+y+'" width="'+(380*available/mx)+'" height="23" rx="4" fill="#33455d"/><rect x="155" y="'+y+'" width="'+(380*q/mx)+'" height="23" rx="4" fill="#70d7c6"/><text x="580" y="'+(y+17)+'" text-anchor="end" fill="#d4e0ef" font-size="14">'+q+' / '+available+'</text>';});
- return '<svg viewBox="0 0 610 '+(rows.length*44+40)+'" aria-label="Allocated versus available counts">'+body+'</svg><small style="color:#70d7c6">● Allocated</small> &nbsp; <small style="color:#a1b0c4">● Available</small>';
+
+const initial = "weights";
+
+window.analyze = analyze;
+const by = id => document.getElementById(id);
+const field = by("input");
+const chart = by("chart"), side = by("side"), metrics = by("metrics");
+const signal = by("status"), report = by("output");
+let zh = location.hash === "#zh-CN";
+let source = null, result = null, fixture = initial, edited = false;
+let selection = null, message = "";
+const t = (en, cn) => zh ? cn : en;
+const num = n => typeof n === "number" ? (Number.isSafeInteger(n) ? String(n) : String(Number(n.toPrecision(5)))) : n == null ? "—" : String(n);
+const pct = n => n == null ? "—" : num(n * 100) + "%";
+const compact = (text, count = 25) => {
+  const s = Array.from(String(text));
+  return s.length > count ? s.slice(0, count - 1).join("") + "…" : s.join("");
+};
+function node(parent, tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function label(parent, text) {return node(parent, "span", "label", text);}
+function heading(parent, text) {return node(parent, "h2", "", text);}
+function rule(parent) {return node(parent, "div", "rule");}
+function row(parent, cls = "") {return node(parent, "div", "row " + cls);}
+function button(parent, text, fn, pressed) {
+  const el = node(parent, "button", "", text);
+  el.type = "button";
+  if (pressed != null) el.setAttribute("aria-pressed", String(pressed));
+  el.onclick = fn;
+  return el;
+}
+function metric(name, value, cls = "") {
+  const box = node(metrics, "div", "metric");
+  node(box, "small", "", name);
+  node(box, "b", cls, value);
+}
+function insight(text, warn = !result.ok) {
+  by("insight").textContent = text;
+  by("insight").className = warn ? "warn" : "";
+}
+function localize() {
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  for (const el of document.querySelectorAll("[data-en]")) {
+    el.textContent = t(el.dataset.en, el.dataset.cn);
+  }
+  by("choices").setAttribute("aria-label", t("Choose an example", "选择样例"));
+  by("lang").setAttribute("aria-label", t("切换到中文", "Switch to English"));
+}
+function render() {
+  localize();
+  for (const el of by("choices").children) {
+    el.setAttribute("aria-pressed", String(el.id === fixture && !edited));
+  }
+  chart.replaceChildren();
+  side.replaceChildren();
+  by("more-view")?.remove();
+  metrics.replaceChildren();
+  by("insight").textContent = "";
+  by("draft").hidden = !edited;
+  by("view").inert = edited;
+  if (result) {
+    signal.className = result.ok ? "pill" : "pill warn";
+    signal.textContent = result.ok ? "PASS" : "REVIEW";
+    report.textContent = JSON.stringify(result, null, 2);
+    present(source, result);
+  } else {
+    signal.className = "pill warn";
+    signal.textContent = "INVALID INPUT";
+    heading(chart, t("Check the JSON input", "请检查 JSON 输入"));
+    node(chart, "p", "error", message);
+    report.textContent = "";
+  }
+  if (edited) {
+    signal.className = "pill draft";
+    signal.textContent = t("EDITING", "编辑中");
+  }
+}
+function run() {
+  selection = null;
+  edited = false;
+  try {
+    source = JSON.parse(field.value);
+    result = analyze(source);
+    message = "";
+  } catch (error) {
+    source = result = null;
+    message = error.message;
+  }
+  render();
+}
+function load(id) {
+  fixture = id;
+  field.value = JSON.stringify(fixtures[id], null, 2);
+  run();
+}
+function update(key, value) {
+  const modified = {...source};
+  modified[key] = value;
+  field.value = JSON.stringify(modified, null, 2);
+  fixture = "";
+  run();
+}
+function inspect(value, focusId) {
+  selection = value;
+  render();
+  if (focusId && by(focusId)) by(focusId).focus({preventScroll: true});
+}
+by("lang").onclick = () => { zh = !zh; render(); };
+by("run").onclick = () => { run(); by("status").scrollIntoView({block: "nearest"}); };
+for (const el of by("choices").children) el.onclick = () => load(el.id);
+field.addEventListener("input", () => {
+  if (edited) return;
+  fixture = "";
+  edited = true;
+  signal.className = "pill draft";
+  signal.textContent = t("EDITING", "编辑中");
+  by("draft").hidden = false;
+  by("view").inert = true;
+  for (const el of by("choices").children) el.setAttribute("aria-pressed", "false");
+});
+
+
+
+function present(data, r) {
+  const s = r.summary;
+  const low = data.strata.reduce((sum,x) => sum + (x.min ?? 0),0);
+  const high = data.strata.reduce((sum,x) => sum + (x.max ?? x.available),0);
+  metric(t("Strata", "分层数"), data.strata.length);
+  metric(t("Allocated", "已分配"), s.allocated ?? "—");
+  metric(t("Target", "分配依据"), data.target_weights ? t("Weights","权重") : t("Availability","可用量"));
+  if (s.at_upper_bound != null) metric(t("At upper bound","已到上限"),s.at_upper_bound);
+  heading(side,t("Sample budget","样本预算"));
+  const form = node(side,"div","dial");
+  const adjust = (value,id) => {
+    update("budget",value);
+    if (by(id)) by(id).focus({preventScroll:true});
+  };
+  const minus = button(form,"−",()=>adjust(data.budget-1,"less"));
+  minus.id = "less"; minus.disabled = data.budget < 1;
+  minus.setAttribute("aria-label",t("Subtract one sample","减少一个名额"));
+  const budget = node(form,"input");
+  budget.id = "budget";budget.type = "number";
+  budget.min = 0;budget.max = 100000;budget.step = 1;
+  budget.setAttribute("aria-label",t("Sample budget","样本预算"));
+  budget.value = data.budget; budget.required = true;
+  budget.onchange = () => {
+    if (!budget.reportValidity()) return;
+    adjust(budget.valueAsNumber,"budget");
+  };
+  budget.onkeydown = e => { if (e.key === "Enter") budget.blur(); };
+  const plus = button(form,"+",()=>adjust(data.budget+1,"more"));
+  plus.id = "more";plus.disabled = data.budget >= 100000;
+  plus.setAttribute("aria-label", t("Add one sample","增加一个名额"));
+  rule(side);
+  const bounds = row(side);
+  label(bounds, t("Sum of bounds", "上下限之和"));
+  node(bounds,"b","stats",low + " – " + high);
+  node(side,"p","muted", t("Change the budget to recalculate the allocation. Edit the JSON below to set limits or target weights.","修改预算可重算配额。在下方 JSON 中调整各层限制或目标权重。"));
+  if (!r.ok) {
+    heading(chart,t("Budget outside the feasible range","预算超出可行范围"));
+    const gap = data.budget < low ? low-data.budget : data.budget-high;
+    node(chart,"p","big warning",(data.budget < low?"+":"−") + gap);
+    node(chart,"p","summary",data.budget < low?t("More places needed to meet all minimums.","还需增加名额才能满足各层下限。"):t("Drop these places to avoid exceeding available capacity.","需减少这些名额以避免超过容量。"));
+    for (const v of data.strata) {
+      const detail = row(chart, "group");
+      node(detail,"b","",v.id);
+      node(detail,"span","mono",(v.min ?? 0) + " – " + (v.max ?? v.available));
+    }
+    insight(t("No allocation was made. Review the bounds before sampling.","未分配配额。抽样前请先核对各层边界。"));
+    return;
+  }
+  const title = row(chart);
+  node(title, "h2","",t("Allocation by stratum","各层配额"));
+  node(title, "b","mono total",s.allocated + " / " + s.budget);
+  const palette = ["#a44123","#166548","#3b5d8c","#76518e","#306b74"];
+  if (s.budget) {
+    const slots = node(chart,"div","slots");
+    slots.setAttribute("aria-hidden","true");
+    if (s.budget > 35) slots.style.gap = "0";
+    data.strata.forEach(({id},i) => {
+      const n = r.details.quotas[id];
+      if (!n) return;
+      for (let j=0; j < (s.budget > 35 ? 1 : n); j++) {
+        const cell = node(slots,"i");
+        cell.style.background = palette[i % palette.length];
+        if (s.budget>35) cell.style.flex = String(n);
+      }
+    });
+  }
+  const view = node(by("view"),"details","chart panel");
+  view.id = "more-view";
+  view.open = true;
+  view.style.marginTop = "23px";
+  node(by("more-view"),"summary","",t("Allocated and available samples","配额与可用量对照"));
+  const scale = Math.max(1,...data.strata.map(v=>v.available));
+  let totalCapped = 0;
+  data.strata.forEach((v,i) => {
+    const {id, available} = v;
+    const n = r.details.quotas[id], max = v.max ?? available;
+    const line = row(view);
+    line.style.margin = "12px 0 6px";
+    node(line,"b","",id);
+    node(line,"span","mono",n + " / " + available);
+    const track = node(view,"div","track");
+    track.style.width = 100 * available / scale + "%";
+    const used = node(track,"i");
+    used.style.width = (available ? 100 * n / available : 0) + "%";
+    used.style.background = palette[i % palette.length];
+    const box = node(chart,"div","group");
+    const info = row(box);
+    const group = node(info,"div","tight");
+    node(group,"i","dot").style.background = palette[i % palette.length];
+    node(group,"b","",id);
+    if (n === max) {
+      totalCapped++;
+      node(group,"small","warning",t("At limit","达到上限"));
+    }
+    node(info,"b","big",n);
+    const limits = row(box);
+    node(limits,"small","",t("Capacity  ","可用量  ") + available + "   ·   " + t("Bounds  ","范围  ") + (v.min ?? 0) + "–" + max);
+    if (data.target_weights) node(limits,"small","",t("Weight  ","权重  ") + data.target_weights[id]);
+  });
+  insight(totalCapped ? t("Strata at capacity · ","已达到上限的层数 · ") + totalCapped + " / " + data.strata.length : t("All sample slots were assigned within bounds.","名额已在各层限制内分配完毕。"),false);
 }
 
-window.analyze=analyze;
-const field=document.getElementById("input"),status=document.getElementById("status"),metrics=document.getElementById("metrics"),chart=document.getElementById("chart"),output=document.getElementById("output");
-function run(){try{const r=analyze(JSON.parse(field.value));status.textContent=r.ok?"PASS":"REVIEW";status.className=r.ok?"pill":"pill warn";metrics.replaceChildren();for(const [k,v] of Object.entries(r.summary)){const card=document.createElement("div");card.className="card";const label=document.createElement("small");label.textContent=k.replaceAll("_"," ");const val=document.createElement("b");val.textContent=typeof v==="number"?Number(v.toPrecision(5)):v;card.append(label,val);metrics.append(card);}chart.innerHTML=plot(r);output.textContent=JSON.stringify(r,null,2);}catch(e){status.className="pill warn";status.textContent="INVALID INPUT";metrics.replaceChildren();chart.textContent=e.message;output.textContent="";}}
-function load(k){field.value=JSON.stringify(fixtures[k],null,2);run();}
-document.getElementById("run").onclick=run;document.getElementById("clean").onclick=()=>load("clean");document.getElementById("flagged").onclick=()=>load("flagged");document.getElementById("weights").onclick=()=>load("weights");load("clean");
-</script></html>
+
+let width = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (width !== window.innerWidth) { width = window.innerWidth; render(); }
+});
+load(initial);
+
+</script>
+</body>
+</html>
