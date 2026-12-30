@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="StrataQuotaForge · 分层配额的整数分配、上下界和不可行性证明" width="100%">
 
-**分层配额的整数分配、上下界和不可行性证明**
+**即使各类库存差异很大，也能按指定目标比例分配样本。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,36 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+两层库存分别为 3 和 50，要抽取 8 个样本。等权目标是每层 4 个，较小的一层只能取 3 个，剩余 5 个分给另一层。
+
+```bash
+python strataquotaforge.py examples/weights.json --json
+```
+
+[输入](examples/weights.json) → [完整报告](examples/weights.report.json)，`PASS`，退出码 `0`。
+
+输入
+
+```json
+{"budget":8,"strata":[{"id":"rare","available":3},{"id":"common","available":50}],"target_weights":{"rare":1,"common":1}}
+```
+
+报告中的 `summary`
+
+```json
+{"budget":8,"allocated":8,"strata":2,"at_upper_bound":1}
+```
+
+## 目标权重与硬性上下界
+
+`target_weights` 为每个分层 ID 指定一个 1 到 10⁹ 的整数。省略时按库存比例分配。从各层下限出发，每次把一个名额给仍有容量且 `预算 × 权重 − 已分配数 × 权重总和` 最大的层。差额相同时按分层 ID 升序选择。所有权重同倍放大不改变结果。
+
+`details.quotas` 为 `{"common":5,"rare":3}`，`at_upper_bound` 统计已达上限的层数。权重不会突破实际库存或声明的上下界。预算超出可行范围时仍需复核。工具只给出数量，不挑选具体样本。
+
+在本地打开[交互示例](demo/index.html)，选择 **Weights** 即可修改输入并重算。
 
 ## 为什么用 StrataQuotaForge
 

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "budget": 8,
+    "allocated": 8,
+    "strata": 2,
+    "at_upper_bound": 1
+  },
+  "details": {
+    "quotas": {
+      "common": 5,
+      "rare": 3
+    },
+    "available": {
+      "common": 50,
+      "rare": 3
+    },
+    "target_weights": {
+      "common": 1,
+      "rare": 1
+    }
+  }
+}

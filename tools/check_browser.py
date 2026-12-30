@@ -16,7 +16,7 @@ def main():
         browser = p.chromium.launch(**opts)
         page = browser.new_page(viewport={"width": 1280, "height": 770})
         page.goto((root / "demo/index.html").as_uri())
-        for case, status in [("clean", "PASS"), ("flagged", "REVIEW")]:
+        for case, status in [("clean", "PASS"), ("flagged", "REVIEW"), ("weights", "PASS")]:
             page.locator("#" + case).click()
             assert page.locator("#status").inner_text() == status
             data = json.loads((root / "examples" / f"{case}.json").read_text(encoding="utf-8"))
@@ -33,7 +33,7 @@ def main():
         page.locator("#run").click()
         assert page.locator("#status").inner_text() == "INVALID INPUT"
         browser.close()
-    print("2 parity cases, invalid-input and mobile overflow checks passed")
+    print("3 parity cases, invalid-input and mobile overflow checks passed")
 
 
 if __name__ == "__main__":

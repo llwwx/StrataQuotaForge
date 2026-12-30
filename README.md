@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="StrataQuotaForge · Allocate an exact sample budget while respecting per-class bounds." width="100%">
 
-**Allocate an exact sample budget while respecting per-class bounds.**
+**Allocate a balanced sample even when class inventories are very different.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,36 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Request eight samples from strata containing 3 and 50 items. Equal weights call for four each. The smaller stratum tops out at 3, so the remaining 5 go to the larger one.
+
+```bash
+python strataquotaforge.py examples/weights.json --json
+```
+
+[Input](examples/weights.json) → [Full report](examples/weights.report.json) · `PASS` · exit `0`.
+
+Input
+
+```json
+{"budget":8,"strata":[{"id":"rare","available":3},{"id":"common","available":50}],"target_weights":{"rare":1,"common":1}}
+```
+
+Reported `summary`
+
+```json
+{"budget":8,"allocated":8,"strata":2,"at_upper_bound":1}
+```
+
+## Weights and hard bounds
+
+Provide `target_weights` with one integer from 1 to 10⁹ per stratum ID. Omit it to allocate in proportion to inventory. Begin at each minimum, then assign the next slot to the eligible stratum with the largest `budget × weight − assigned × sum(weights)`. Equal deficits use the stratum ID in ascending order. A common multiplier leaves the result unchanged.
+
+`details.quotas` gives `{"common":5,"rare":3}`. `at_upper_bound` counts strata at their maximum. Weights cannot override available stock or declared bounds. A budget outside the feasible interval still returns review. The tool allocates counts only.
+
+Open the [interactive demo](demo/index.html) locally and select **Weights** to edit and rerun this case.
 
 ## Why StrataQuotaForge?
 

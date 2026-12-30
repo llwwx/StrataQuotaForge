@@ -1,0 +1,17 @@
+{
+  "budget": 8,
+  "strata": [
+    {
+      "id": "rare",
+      "available": 3
+    },
+    {
+      "id": "common",
+      "available": 50
+    }
+  ],
+  "target_weights": {
+    "rare": 1,
+    "common": 1
+  }
+}

@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Allocate an exact sample budget while respecting per-class bounds."""
 
 from __future__ import annotations
 
@@ -43,12 +43,28 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "StrataQuotaForge"
 TAGLINE = "Allocate an exact sample budget while respecting per-class bounds."
+
+
+def _targets(data, items):
+    if "target_weights" not in data:
+        return {k: values[0] for k, values in items.items()}
+    weights = data["target_weights"]
+    if not isinstance(weights, dict) or weights.keys() != items.keys():
+        raise ValueError("target_weights must cover exactly the declared stratum IDs")
+    return {k: integer(weights[k], 1, 10**9) for k in sorted(weights)}
 
 
 def analyze(data, base_dir):
@@ -67,7 +83,8 @@ def analyze(data, base_dir):
         raise ValueError("need strata")
     minimum = sum(lo for _, lo, _ in items.values())
     maximum = sum(hi for _, _, hi in items.values())
-    total = sum(n for n, _, _ in items.values())
+    targets = _targets(data, items)
+    total = sum(targets.values())
     if not minimum <= budget <= maximum:
         return report(
             False,
@@ -79,16 +96,18 @@ def analyze(data, base_dir):
     import heapq
 
     heap = [
-        (-(budget * n - quotas[k] * total), k) for k, (n, _, hi) in items.items() if quotas[k] < hi
+        (-(budget * targets[k] - quotas[k] * total), k)
+        for k, (_, _, hi) in items.items()
+        if quotas[k] < hi
     ]
     heapq.heapify(heap)
     for _ in range(budget - minimum):
         _, k = heapq.heappop(heap)
-        n, _, hi = items[k]
+        _, _, hi = items[k]
         quotas[k] += 1
         if quotas[k] < hi:
-            heapq.heappush(heap, (-(budget * n - quotas[k] * total), k))
-    return report(
+            heapq.heappush(heap, (-(budget * targets[k] - quotas[k] * total), k))
+    result = report(
         True,
         {"budget": budget, "allocated": sum(quotas.values()), "strata": len(items)},
         {
@@ -96,6 +115,10 @@ def analyze(data, base_dir):
             "available": {k: v[0] for k, v in sorted(items.items())},
         },
     )
+    if "target_weights" in data:
+        result["details"]["target_weights"] = targets
+        result["summary"]["at_upper_bound"] = sum(quotas[k] == items[k][2] for k in items)
+    return result
 
 
 def main(argv=None):
@@ -109,12 +132,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
